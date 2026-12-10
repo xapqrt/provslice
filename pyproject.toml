@@ -1,0 +1,11 @@
+[project]
+name = "provslice"
+version = "0.1.0"
+description = "Causal Provenance Slicer: a zero-LLM, out-of-band execution-lineage graph that routes cross-boundary forensic context to fast blocking monitors for multi-agent coding systems."
+requires-python = ">=3.10"
+readme = "README.md"
+license = {text = "MIT"}
+[project.scripts]
+provslice = "provslice.__main__:main"
+[tool.setuptools]
+packages = ["provslice"]

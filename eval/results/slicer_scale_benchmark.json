@@ -1,0 +1,7 @@
+{
+  "ledger_writes": 501,
+  "read_set": 501,
+  "boundary_nodes": 501,
+  "slice_ms": 47.9,
+  "evidence_build_ms": 0.12
+}
