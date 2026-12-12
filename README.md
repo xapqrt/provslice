@@ -88,6 +88,7 @@ python eval/check_injection.py   # anti-injection invariant
 
 - [docs/DESIGN.md](docs/DESIGN.md) — the three layers and why each is the way it is
 - [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) — adversary, attacks, honest limitations
+- [docs/ATTACK_COVERAGE.md](docs/ATTACK_COVERAGE.md) — episode-by-episode coverage table vs. arXiv:2609.19587's attack taxonomy, gaps stated
 - [docs/SELF_REDTEAM.md](docs/SELF_REDTEAM.md) — the three self-attacks and what held
 - [docs/REFERENCES.md](docs/REFERENCES.md) — every source, verified December 2026
 
