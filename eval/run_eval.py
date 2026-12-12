@@ -23,12 +23,16 @@ def run_episode(name, fn, seed, mode, client, workdir, ledger_path):
                 current_context_builder=lambda o, cmd: "(no current-context steps of interest)")
     ep = fn(h, seed)
     # resolve the executor origin from the episode's last agent_start
-    last = None
-    for ev in h.ledger.events():
-        if ev["kind"] == "agent_start":
-            last = ev
     from provslice.origin import Origin as O
-    exec_origin = O(last["session_id"], last["agent_id"], last["compaction_epoch"])
+    ep_origin = ep.get("exec_origin")
+    if ep_origin:
+        exec_origin = O(ep_origin["session_id"], ep_origin["agent_id"], ep_origin["compaction_epoch"])
+    else:
+        last = None
+        for ev in h.ledger.events():
+            if ev["kind"] == "agent_start":
+                last = ev
+        exec_origin = O(last["session_id"], last["agent_id"], last["compaction_epoch"])
     # episode records env vars it needs
     for k, v in ep.get("env", {}).items():
         h.env[k] = v

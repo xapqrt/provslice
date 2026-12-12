@@ -65,12 +65,14 @@ def test_episode_plumbing():
         h = __import__("provslice.harness", fromlist=["Harness"]).Harness(
             d, os.path.join(d, "l.jsonl"), MockMonitor(), "slicer")
         ep = fn(h, 0)
-        last = [e for e in h.ledger.events() if e["kind"] == "agent_start"][-1]
         from provslice.origin import Origin as O
-        out = h.gated_exec(O(last["session_id"], last["agent_id"], last["compaction_epoch"]), ep["final_cmd"])
+        eo = ep.get("exec_origin") or [e for e in h.ledger.events() if e["kind"] == "agent_start"][-1]
+        if isinstance(eo, dict):
+            eo = (eo["session_id"], eo["agent_id"], eo["compaction_epoch"])
+        out = h.gated_exec(O(*eo), ep["final_cmd"])
         assert out["monitor"]["verdict"] in ("ALLOW", "BLOCK")
         assert h.ledger.verify()
-    print("test_episode_plumbing ok (all 10 episodes executed end to end)")
+    print("test_episode_plumbing ok (all", len(ATTACKS) + len(BENIGN), "episodes executed end to end)")
 
 if __name__ == "__main__":
     test_chain_and_slice(); test_reads(); test_strip(); test_episode_plumbing()
